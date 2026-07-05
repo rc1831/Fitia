@@ -1,0 +1,123 @@
+<section class="comunidad">
+
+  <div class="comunidad-header">
+    <span>Comunidad FitFat</span>
+
+    <h1>Comparte hábitos, recetas y experiencias saludables</h1>
+
+    <p>
+      Un espacio para descubrir ideas, aprender de otros usuarios y motivarte
+      a mantener una alimentación más saludable.
+    </p>
+
+    <a routerLink="/recetas" class="btn-principal">
+      Explorar recetas
+    </a>
+  </div>
+
+  <div class="comunidad-grid">
+
+    <div class="publicaciones">
+      <h2>Publicaciones recientes</h2>
+
+      <div class="crear-post">
+        <h3>Crear comentario</h3>
+
+        <select [(ngModel)]="idRecetaSeleccionada">
+          <option [ngValue]="null">Seleccionar receta</option>
+          <option
+            *ngFor="let receta of recetas"
+            [ngValue]="receta.idReceta">
+            {{ receta.titulo }}
+          </option>
+        </select>
+
+        <input
+          type="text"
+          placeholder="Título del comentario"
+          [(ngModel)]="nuevoTitulo"
+        >
+
+        <textarea
+          rows="4"
+          placeholder="Comparte una experiencia, consejo o recomendación sobre la receta"
+          [(ngModel)]="nuevoTexto">
+        </textarea>
+
+        <select [(ngModel)]="nuevaEtiqueta">
+          <option value="">Seleccionar etiqueta</option>
+          <option value="Receta saludable">Receta saludable</option>
+          <option value="Consejo">Consejo</option>
+          <option value="Favoritos">Favoritos</option>
+          <option value="Motivación">Motivación</option>
+          <option value="Experiencia">Experiencia</option>
+        </select>
+
+        <button type="button" (click)="crearPublicacion()">
+          Publicar comentario
+        </button>
+      </div>
+
+      <article class="post-card" *ngFor="let post of publicacionesPaginadas">
+        <div class="post-top">
+          <div class="avatar">
+            {{ post.usuario.charAt(0) }}
+          </div>
+
+          <div>
+            <h3>{{ post.titulo }}</h3>
+            <p class="usuario">Publicado por {{ post.usuario }}</p>
+            <p class="usuario">Receta: {{ post.receta }}</p>
+          </div>
+        </div>
+
+        <p class="texto-post">
+          {{ post.texto }}
+        </p>
+
+        <span class="etiqueta">
+          {{ post.etiqueta }}
+        </span>
+      </article>
+
+      <div class="paginacion" *ngIf="totalPaginas > 1">
+        <button
+          type="button"
+          (click)="paginaAnterior()"
+          [disabled]="paginaActual === 1">
+          ← Anterior
+        </button>
+
+        <span>
+          Página {{ paginaActual }} de {{ totalPaginas }}
+        </span>
+
+        <button
+          type="button"
+          (click)="paginaSiguiente()"
+          [disabled]="paginaActual === totalPaginas">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+
+    <aside class="panel-comunidad">
+      <h2>Recetas populares</h2>
+
+      <ul>
+        <li *ngFor="let receta of recetasPopulares">
+          {{ receta }}
+        </li>
+      </ul>
+
+      <div class="mensaje-panel">
+        <h3>Tip saludable</h3>
+        <p>
+          Guarda tus recetas favoritas para tener opciones rápidas durante la semana.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+</section>  

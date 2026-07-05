@@ -1,0 +1,253 @@
+<section class="registrar-receta">
+  <a routerLink="/recetas" class="volver">← Volver a recetas</a>
+
+  <div class="header">
+    <span>Nueva receta</span>
+    <h1>Registrar receta</h1>
+    <p>Completa los datos generales, agrega ingredientes y define los pasos de preparación.</p>
+  </div>
+
+  <form class="form-receta" (ngSubmit)="registrarReceta()">
+
+    <!-- DATOS GENERALES -->
+    <div class="bloque">
+      <h2>Datos generales</h2>
+
+      <div class="grid-form">
+        <div class="campo">
+          <label>Título</label>
+          <input
+            type="text"
+            name="titulo"
+            [(ngModel)]="titulo"
+            placeholder="Ej: Ensalada proteica"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label>Tiempo de preparación</label>
+          <input
+            type="number"
+            name="tiempoPreparacion"
+            [(ngModel)]="tiempoPreparacion"
+            placeholder="Ej: 30"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label>Dificultad</label>
+          <select name="dificultad" [(ngModel)]="dificultad" required>
+            <option value="">Seleccionar dificultad</option>
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Porciones</label>
+          <input
+            type="number"
+            name="porciones"
+            [(ngModel)]="porciones"
+            placeholder="Ej: 4"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label>Categoría</label>
+          <select name="idCategoria" [(ngModel)]="idCategoria" required>
+            <option [ngValue]="null">Seleccionar categoría</option>
+            <option
+              *ngFor="let categoria of categorias"
+              [ngValue]="categoria.idCategoria">
+              {{ categoria.descripcion || categoria.nombreCategoria || categoria.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>País</label>
+          <select name="idPais" [(ngModel)]="idPais" required>
+            <option [ngValue]="null">Seleccionar país</option>
+            <option
+              *ngFor="let pais of paises"
+              [ngValue]="pais.idPais">
+              {{ pais.descripcion || pais.nombrePais || pais.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo campo-completo">
+        <label>Descripción</label>
+        <textarea
+          name="descripcion"
+          [(ngModel)]="descripcion"
+          rows="4"
+          placeholder="Describe brevemente la receta"
+          required>
+        </textarea>
+      </div>
+
+      <div class="campo campo-completo">
+        <label>URL de imagen</label>
+        <input
+          type="text"
+          name="imagenUrl"
+          [(ngModel)]="imagenUrl"
+          placeholder="Pega aquí una URL de imagen de la receta"
+        >
+      </div>
+    </div>
+
+    <!-- INGREDIENTES -->
+    <div class="bloque">
+      <h2>Ingredientes</h2>
+
+      <div class="subbloque">
+        <h3>Agregar ingrediente existente</h3>
+
+        <div class="grid-form">
+          <div class="campo">
+            <label>Ingrediente</label>
+            <select name="idIngredienteSeleccionado" [(ngModel)]="idIngredienteSeleccionado">
+              <option [ngValue]="null">Seleccionar ingrediente</option>
+              <option
+                *ngFor="let ingrediente of ingredientesCatalogo"
+                [ngValue]="ingrediente.idIngrediente">
+                {{ ingrediente.nombre || ingrediente.descripcion }}
+              </option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label>Cantidad</label>
+            <input
+              type="text"
+              name="cantidad"
+              [(ngModel)]="cantidad"
+              placeholder="Ej: 200"
+            >
+          </div>
+
+          <div class="campo">
+            <label>Unidad</label>
+            <input
+              type="text"
+              name="unidad"
+              [(ngModel)]="unidad"
+              placeholder="Ej: gramos"
+            >
+          </div>
+        </div>
+
+        <button type="button" class="btn-secundario" (click)="agregarIngredienteExistente()">
+          Agregar ingrediente existente
+        </button>
+      </div>
+
+      <div class="subbloque">
+        <h3>Crear ingrediente nuevo</h3>
+
+        <div class="grid-form">
+          <div class="campo">
+            <label>Nuevo ingrediente</label>
+            <input
+              type="text"
+              name="nuevoIngrediente"
+              [(ngModel)]="nuevoIngrediente"
+              placeholder="Ej: Quinua"
+            >
+          </div>
+
+          <div class="campo">
+            <label>Cantidad</label>
+            <input
+              type="text"
+              name="cantidadNuevo"
+              [(ngModel)]="cantidad"
+              placeholder="Ej: 150"
+            >
+          </div>
+
+          <div class="campo">
+            <label>Unidad</label>
+            <input
+              type="text"
+              name="unidadNueva"
+              [(ngModel)]="unidad"
+              placeholder="Ej: gramos"
+            >
+          </div>
+        </div>
+
+        <button type="button" class="btn-secundario" (click)="agregarIngredienteNuevo()">
+          Crear y agregar ingrediente
+        </button>
+      </div>
+
+      <div class="lista" *ngIf="ingredientesAgregados.length > 0">
+        <h3>Ingredientes agregados</h3>
+
+        <div class="item-lista" *ngFor="let ing of ingredientesAgregados; let i = index">
+          <span>
+            {{ ing.nombre }} - {{ ing.cantidad }} {{ ing.unidad }}
+          </span>
+
+          <button type="button" class="btn-eliminar" (click)="quitarIngrediente(i)">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTRUCCIONES -->
+    <div class="bloque">
+      <h2>Instrucciones</h2>
+
+      <div class="campo campo-completo">
+        <label>Nuevo paso</label>
+        <textarea
+          name="pasoTexto"
+          [(ngModel)]="pasoTexto"
+          rows="3"
+          placeholder="Ej: Lavar y cortar los vegetales">
+        </textarea>
+      </div>
+
+      <button type="button" class="btn-secundario" (click)="agregarPaso()">
+        Agregar paso
+      </button>
+
+      <div class="lista" *ngIf="pasos.length > 0">
+        <h3>Pasos agregados</h3>
+
+        <div class="item-lista" *ngFor="let paso of pasos; let i = index">
+          <span>
+            <strong>Paso {{ i + 1 }}:</strong> {{ paso }}
+          </span>
+
+          <button type="button" class="btn-eliminar" (click)="quitarPaso(i)">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENSAJES -->
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <!-- ACCIÓN FINAL -->
+    <div class="acciones">
+      <button type="submit" class="btn-principal" [disabled]="guardando">
+        {{ guardando ? 'Registrando...' : 'Registrar receta' }}
+      </button>
+    </div>
+
+  </form>
+</section>

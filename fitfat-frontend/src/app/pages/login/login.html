@@ -1,0 +1,34 @@
+<section class="login-page">
+  <div class="login-card">
+    <h1>Iniciar sesión</h1>
+    <p>Ingresa a tu cuenta FitFat</p>
+
+    <form (ngSubmit)="iniciarSesion()">
+      <label>Usuario</label>
+      <input 
+        type="text" 
+        placeholder="Ingresa tu usuario"
+        name="login"
+        [(ngModel)]="login"
+        required
+      >
+
+      <label>Contraseña</label>
+      <input 
+        type="password" 
+        placeholder="Ingresa tu contraseña"
+        name="password"
+        [(ngModel)]="password"
+        required
+      >
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p class="error" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <span class="register-text">
+      ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+    </span>
+  </div>
+</section>

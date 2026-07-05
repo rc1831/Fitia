@@ -1,0 +1,79 @@
+.registro-page {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f6fff7;
+  padding: 40px;
+}
+
+.registro-card {
+  width: 460px;
+  background: white;
+  padding: 40px;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.registro-card h1 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.registro-card p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+input {
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #2e7d32;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 24px;
+  background: #2e7d32;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-text {
+  display: block;
+  margin-top: 25px;
+  text-align: center;
+  color: #666;
+}
+
+.login-text a {
+  color: #2e7d32;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  margin-top: 18px;
+  color: #c62828 !important;
+  font-weight: 700;
+  text-align: center;
+}

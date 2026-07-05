@@ -1,0 +1,42 @@
+.menu {
+  height: 75px;
+  padding: 0 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2e7d32;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+  color: #2e7d32;
+}
+
+.btn-login {
+  background: #2e7d32;
+  color: white !important;
+  padding: 10px 22px;
+  border-radius: 25px;
+}

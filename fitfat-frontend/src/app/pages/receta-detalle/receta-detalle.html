@@ -1,0 +1,123 @@
+<section class="detalle">
+  <a routerLink="/recetas" class="volver">← Volver a recetas</a>
+
+  <p *ngIf="cargando">Cargando detalle...</p>
+  <p *ngIf="error">{{ error }}</p>
+
+  <div class="detalle-card" *ngIf="receta">
+        <img 
+      class="imagen-detalle"
+      [src]="receta.imagenUrl || 'assets/img/recetas/default.jpg'"
+      [alt]="receta.titulo"
+    >
+
+    <div class="contenido">
+      <span class="tag">Detalle de receta</span>
+
+      <h1>{{ receta.titulo }}</h1>
+
+      <p class="descripcion">
+        {{ receta.descripcion }}
+      </p>
+
+      <div class="meta">
+        <span>{{ receta.tiempoPreparacion }} min</span>
+        <span>{{ receta.dificultad }}</span>
+        <span>{{ receta.porciones }} porciones</span>
+      </div>
+
+      <div class="info-extra">
+        <p *ngIf="receta.categoria">
+          <strong>Categoría:</strong>
+          {{ receta.categoria.descripcion || receta.categoria.nombreCategoria || receta.categoria.nombre }}
+        </p>
+
+        <p *ngIf="receta.pais">
+          <strong>País:</strong>
+          {{ receta.pais.descripcion || receta.pais.nombrePais || receta.pais.nombre }}
+        </p>
+      </div>
+
+      <button 
+        type="button"
+        class="btn-favorito" 
+        *ngIf="!esFavorito"
+        [disabled]="procesandoFavorito"
+        (click)="agregarAFavoritos()">
+        Guardar en favoritos
+      </button>
+
+          <div class="bloque-valoracion">
+      <h3>Valora esta receta</h3>
+
+      <div class="estrellas">
+        <button
+          type="button"
+          *ngFor="let estrella of estrellas"
+          class="estrella"
+          [class.activa]="estrella <= puntuacionSeleccionada"
+          (click)="registrarValoracion(estrella)">
+          ★
+        </button>
+      </div>
+
+      <div class="resultado-valoracion">
+        <p *ngIf="cantidadValoraciones > 0">
+          Promedio:
+          <strong>{{ promedioValoracion | number:'1.0-2' }}</strong>
+        </p>
+
+        <p *ngIf="cantidadValoraciones > 0">
+          Basado en {{ cantidadValoraciones }} valoración(es)
+        </p>
+
+        <p *ngIf="cantidadValoraciones === 0">
+          Esta receta aún no tiene valoraciones.
+        </p>
+      </div>
+    </div>
+
+      <button 
+        type="button"
+        class="btn-eliminar-favorito" 
+        *ngIf="esFavorito"
+        [disabled]="procesandoFavorito"
+        (click)="eliminarDeFavoritos()">
+        Eliminar de favoritos
+      </button>
+
+        <button 
+        type="button"
+        class="btn-eliminar-receta"
+        (click)="eliminarReceta()">
+        Eliminar receta
+      </button>
+
+      <p class="mensaje-favorito" *ngIf="mensajeFavorito">
+        {{ mensajeFavorito }}
+      </p>
+    </div>
+  </div>
+
+  <div class="bloque" *ngIf="ingredientes.length > 0">
+    <h2>Ingredientes</h2>
+
+    <ul class="lista-ingredientes">
+      <li *ngFor="let ing of ingredientes">
+        <span class="check">✓</span>
+        <span>{{ ing.nombre || ing.descripcion }}</span>
+        <small *ngIf="ing.unidadMedida">{{ ing.unidadMedida }}</small>
+      </li>
+    </ul>
+  </div>
+
+  <div class="bloque" *ngIf="instrucciones.length > 0">
+    <h2>Preparación</h2>
+
+    <ol class="lista-pasos">
+      <li *ngFor="let paso of instrucciones">
+        {{ paso.descripcion || paso.instruccion || paso.detalle }}
+      </li>
+    </ol>
+  </div>
+</section>

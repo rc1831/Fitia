@@ -1,0 +1,233 @@
+.comunidad {
+  min-height: calc(100vh - 75px);
+  padding: 70px 60px;
+  background: linear-gradient(135deg, #f6fff7, #ffffff);
+}
+
+.comunidad-header {
+  max-width: 850px;
+  margin-bottom: 50px;
+}
+
+.comunidad-header span {
+  color: #2e7d32;
+  font-weight: 800;
+}
+
+.comunidad-header h1 {
+  font-size: 48px;
+  line-height: 1.1;
+  margin: 18px 0;
+  color: #1b1b1b;
+}
+
+.comunidad-header p {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.btn-principal {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 28px;
+  background: #2e7d32;
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.comunidad-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 35px;
+  align-items: start;
+}
+
+.publicaciones h2,
+.panel-comunidad h2 {
+  margin-bottom: 22px;
+  color: #2e7d32;
+}
+
+.post-card {
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.post-card h3 {
+  margin: 0;
+  color: #1b1b1b;
+}
+
+.usuario {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.texto-post {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.panel-comunidad {
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.panel-comunidad ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.panel-comunidad li {
+  background: #f6fff7;
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #333;
+}
+
+.mensaje-panel {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #e8f5e9;
+}
+
+.mensaje-panel h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.mensaje-panel p {
+  color: #555;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .comunidad {
+    padding: 50px 25px;
+  }
+
+  .comunidad-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comunidad-header h1 {
+    font-size: 38px;
+  }
+}
+
+.crear-post {
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.crear-post h3 {
+  color: #2e7d32;
+  margin-bottom: 18px;
+}
+
+.crear-post input,
+.crear-post textarea,
+.crear-post select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+  outline: none;
+}
+
+.crear-post input:focus,
+.crear-post textarea:focus,
+.crear-post select:focus {
+  border-color: #2e7d32;
+}
+
+.crear-post button {
+  padding: 13px 26px;
+  border: none;
+  border-radius: 26px;
+  background: #2e7d32;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.crear-post button:hover {
+  background: #256628;
+}
+
+.paginacion {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.paginacion button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 24px;
+  background: #2e7d32;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.paginacion button:disabled {
+  background: #b7d7ba;
+  cursor: not-allowed;
+}
+
+.paginacion span {
+  font-weight: 800;
+  color: #2e7d32;
+}

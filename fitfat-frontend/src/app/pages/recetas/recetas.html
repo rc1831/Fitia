@@ -1,0 +1,50 @@
+<section class="recetas">
+
+  <div class="header-recetas">
+    <div class="header">
+      <span>Catálogo FitFat</span>
+      <h1>Recetas disponibles</h1>
+      <p>Explora preparaciones registradas en la plataforma.</p>
+    </div>
+
+    <a class="btn-registrar" routerLink="/registrar-receta">
+      + Registrar receta
+    </a>
+  </div>
+
+  <p *ngIf="cargando">Cargando recetas...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <div class="grid-recetas" *ngIf="!cargando && recetas.length > 0; else sinRecetas">
+    <article class="receta-card" *ngFor="let receta of recetas">
+            <img 
+        class="img-receta"
+        [src]="receta.imagenUrl || 'assets/img/recetas/default.jpg'"
+        [alt]="receta.titulo"
+      >
+
+      <h3>{{ receta.titulo }}</h3>
+      <p>{{ receta.descripcion }}</p>
+
+      <div class="meta">
+        <span>{{ receta.tiempoPreparacion }} min</span>
+        <span>{{ receta.dificultad }}</span>
+        <span>{{ receta.porciones }} porciones</span>
+      </div>
+
+    <div class="acciones-card">
+      <a class="btn-ver" [routerLink]="['/recetas', receta.idReceta]">
+        Ver receta
+      </a>
+    </div>
+    </article>
+  </div>
+
+  <ng-template #sinRecetas>
+    <div class="empty" *ngIf="!cargando && !error">
+      <h3>No hay recetas disponibles</h3>
+      <p>Cuando registres recetas en el backend, aparecerán aquí.</p>
+    </div>
+  </ng-template>
+
+</section>
